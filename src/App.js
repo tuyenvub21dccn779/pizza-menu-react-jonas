@@ -44,34 +44,25 @@ const questions = [
 ];
 
 function FlashCards() {
-  const [selectedQuestion, setSelectedQuestion] = useState(null);
-  function handleClickQuestion(q) {
-    if (q.id === selectedQuestion?.id) {
-        setSelectedQuestion(null);
-        return;
-    }
-    setSelectedQuestion(q);
+  const [selectedId, setSelectedId] = useState(null);
+
+  function handleClick(id) {
+    setSelectedId(id !== selectedId ? id : null);
   }
 
   return (
     <div className="flashcards">
         {questions.map((question) => (
-            <Question 
-                onQuestionClick={() => handleClickQuestion(question)}
-                selected={selectedQuestion?.id === question.id} 
-                question={question} 
-                key={question.id} 
-            />
+            <div 
+              key={question.id}
+              onClick={() => handleClick(question.id)}
+              className={question.id === selectedId ? "selected" : ""}
+            >
+              <p>
+                {question.id === selectedId ? question.answer : question.question}
+              </p>
+            </div>
         ))}
     </div>  
   );
-}
-
-function Question({question, onQuestionClick, selected}) {
-
-    return (
-        <div onClick={onQuestionClick} className={selected && "selected"}>
-            {selected ? question.answer : question.question}
-        </div>
-    );
 }
