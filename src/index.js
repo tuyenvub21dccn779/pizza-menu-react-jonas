@@ -69,12 +69,13 @@ function Header() {
 
 function Menu() {
     const pizzas = pizzaData;
+    // const pizzas = [];
     const numPizzas = pizzas.length;
 
     return (
         <main className='menu'>
             <h2>Our menu</h2>
-            {numPizzas > 0 && (
+            {numPizzas > 0 ? (
                 <ul className='pizzas'>
                     {pizzas.map((pizza) => (
                         <Pizza 
@@ -83,7 +84,7 @@ function Menu() {
                         />
                     ))}
                 </ul>
-            )}
+            ) : <p>We're still working on our menu. Please come back later :)</p>}
             
             {/* <Pizza 
                 name='Pizza Spinaci'
@@ -98,7 +99,7 @@ function Menu() {
 
 function Footer() {
     const hour = new Date().getHours();
-    const openHour = 0;
+    const openHour = 8;
     const closeHour = 22;
     const isOpen = hour >= openHour && hour <= closeHour;
     console.log(isOpen);
@@ -108,7 +109,7 @@ function Footer() {
 
     return (
         <footer className='footer'>
-            {isOpen && (
+            {isOpen ? (
                 <div className='order'>
                     
                     <p>
@@ -117,7 +118,7 @@ function Footer() {
                     </p> 
                     <button className='btn'>Order</button>   
                 </div>
-            )}
+            ) : <p>We're happy to welcome you between {openHour}:00 and {closeHour}:00.</p>}
         </footer>
     );
 }
