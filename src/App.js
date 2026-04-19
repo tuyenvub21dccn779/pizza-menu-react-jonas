@@ -12,36 +12,24 @@ function App() {
 function Counter() {
   const [step, setStep] = useState(1);
   const [count, setCount] = useState(0);
-  const [isChange, setIsChange] = useState(false);
   const date = new Date();
   date.setDate(date.getDate() + count);
-
-  function handleStepChange(value) {
-    setStep(value);
-    setIsChange(true);
-  }
-
-  function handleCountChange(value) {
-    setCount(value);
-    setIsChange(true);
-  }
 
   function handleReset() {
     setCount(0);
     setStep(1);
-    setIsChange(false);
   }
 
   return (
     <>
       <div>
-        <input type='range' value={step} min={0} max={10} onChange={(e) => handleStepChange(+e.target.value)} />
+        <input type='range' value={step} min={0} max={10} onChange={(e) => setStep(+e.target.value)} />
         <span>{step}</span>
       </div>
       <div>
-        <button onClick={() => handleCountChange(count - step)}>-</button>
-        <input type='number' value={count} onChange={(e) => handleCountChange(+e.target.value)}/>
-        <button onClick={() => handleCountChange(count + step)}>+</button>
+        <button onClick={() => setCount(count - step)}>-</button>
+        <input type='number' value={count} onChange={(e) => setCount(+e.target.value)}/>
+        <button onClick={() => setCount(count + step)}>+</button>
       </div>
       <p>
         <span>
@@ -53,7 +41,9 @@ function Counter() {
         </span>
         <span>{date.toDateString()}</span>
       </p>
-      {isChange && <button onClick={handleReset}>Reset</button>}
+      {(count !== 0 || step !== 1) ?
+       <button onClick={handleReset}>Reset</button>
+      : null}
     </>
   );
 }
