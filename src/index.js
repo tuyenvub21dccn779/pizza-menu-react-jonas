@@ -2,7 +2,41 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
+const skills = [
+  {
+    skill: "HTML+CSS",
+    level: "advanced",
+    color: "#2662EA"
+  },
+  {
+    skill: "JavaScript",
+    level: "advanced",
+    color: "#EFD81D"
+  },
+  {
+    skill: "Web Design",
+    level: "advanced",
+    color: "#C3DCAF"
+  },
+  {
+    skill: "Git and GitHub",
+    level: "intermediate",
+    color: "#E84F33"
+  },
+  {
+    skill: "React",
+    level: "advanced",
+    color: "#60DAFB"
+  },
+  {
+    skill: "Svelte",
+    level: "beginner",
+    color: "#FF3B00"
+  }
+];
+
 function App() {
+  const skillList = skills;
   return (
     <div className="card">
       <Avatar />
@@ -33,18 +67,28 @@ function Intro() {
 function SkillList() {
   return (
     <div className="skill-list">
-      <Skill skillName="HTML-CSS" emoji="😀" color="#555" />
-      <Skill skillName="Javascript" emoji="😆" color="blue" />
-      <Skill skillName="HTML-CSS" emoji="😀" color="red" />
+        {skills.map(skill => (
+            <Skill 
+                key={skill.skill} 
+                skill={skill.skill} 
+                level={skill.level}
+                color={skill.color} 
+            />
+        ))}
+      
     </div>
   );
 }
 
-function Skill(props) {
+function Skill({skill, color, level}) {
   return (
-    <div className="skill" style={{ backgroundColor: props.color }}>
-      <span>{props.skillName}</span> 
-      <span>{props.emoji}</span>
+    <div className="skill" style={{ backgroundColor: color }}>
+        <span>{skill}</span> 
+        <span>
+            {level === "beginner" && "👶"}
+            {level === "intermediate" && "👍"}
+            {level === "advanced" && "💪"}
+        </span>
     </div>
   );
 }
