@@ -22,7 +22,7 @@ const faqs = [
 export default function App() {
   return (
     <div className="accordion">
-      {faqs.map((faq, i) => <Accordion faq={faq} key={i+1} />)}
+      <Accordion data={faqs}/>
     </div>
   );
 }

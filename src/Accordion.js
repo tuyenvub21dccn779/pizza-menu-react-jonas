@@ -1,16 +1,11 @@
 import { useState } from "react";
+import AccordionItem from "./AccordionItem";
 
-export default function Accordion({ faq }) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function Accordion({ data }) {
 
   return (
-    <div className={isOpen ? "item open" : "item"}
-      onClick={() => setIsOpen(!isOpen)}
-    >
-      <span className="number">01</span>
-      <span className="title text">{faq.title}</span>
-      <span className="icon">{isOpen ? "-" : "+"}</span>
-      {isOpen && <p className="content-box">{faq.text}</p>}
+    <div className="accordion">
+      {data.map((el, i) => <AccordionItem title={el.title} text={el.text} num={i} key={i} />)}
     </div>
   );
 }
