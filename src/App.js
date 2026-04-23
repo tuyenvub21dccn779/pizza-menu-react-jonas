@@ -47,6 +47,16 @@ export default function App() {
     setSelectedFriend((cur) => cur?.id === friend.id ? null : friend)
     setShowAddFriend(false);
   }
+
+  function handleSplitBill(value) {
+    setFriends((friends) => friends.map(
+      (friend) => friend.id === selectedFriend.id 
+      ? {...friend, balance: friend.balance + value}
+      : friend
+    ));
+
+    setSelectedFriend(null);
+  }
   
   return (
     <div className="app">
@@ -65,7 +75,10 @@ export default function App() {
       </div>
 
       {selectedFriend && (
-        <FormSplitBill selectedFriend={selectedFriend} />
+        <FormSplitBill 
+          selectedFriend={selectedFriend} 
+          onSplitBill={handleSplitBill}
+        />
       )}
     </div>
   );
@@ -161,11 +174,20 @@ function FormAndFriend({onAddFriend}) {
   );
 }
 
-function FormSplitBill({selectedFriend}) {
+function FormSplitBill({selectedFriend, onSplitBill}) {
   const [bill, setBill] = useState('');
   const [paidByUser, setPaidByUser] = useState('');
   const [whoIsPaying, setWhoIsPaying] = useState('user');
   const paidByFriend = bill ? bill - paidByUser : "";
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if(!bill || !paidByUser) return;
+
+    onSplitBill(whoIsPaying === 'user' ? paidByFriend : -paidByUser);
+
+  }
 
   return (
     <form className="form-split-bill">
@@ -200,7 +222,7 @@ function FormSplitBill({selectedFriend}) {
         <option value="friend">{selectedFriend.name}</option>
       </select>
 
-      <Button>Split bill</Button>
+      <Button onClick={handleSubmit}>Split bill</Button>
     </form>
   )
 }
