@@ -48,7 +48,7 @@ function TextExpander({
 
   const displayText = isExpanded 
     ? children
-    : children.split(" ").slice(0, collapsedNumWords) + "..."
+    : children.split(" ").slice(0, collapsedNumWords).join(" ") + "...";
 
   const buttonStyle = {
     color: buttonColor,
@@ -62,7 +62,7 @@ function TextExpander({
   return (
     <div className={className}>
       <span>{displayText}</span>
-      <button style={buttonStyle} onClick={() => setIsExpanded(!isExpanded)}>
+      <button style={buttonStyle} onClick={() => setIsExpanded((exp) => !exp)}>
         {isExpanded ? collapseButtonText : expandButtonText}
       </button>
     </div>
