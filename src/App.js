@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 const tempMovieData = [
   {
@@ -58,8 +58,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
-
-  const tempQuery = 'interstellar';
+  const [selectedId, setSelectedId] = useState(null);
 
   /*
   useEffect(function() {
@@ -76,6 +75,14 @@ export default function App() {
 
   console.log("During render");
   */
+
+  function handleSelectMovie(id) {
+    setSelectedId((selectedId) => id === selectedId ? null : id);
+  }
+
+  function handleCloseMovie() {
+    setSelectedId(null);
+  }
 
   useEffect(function() {
     async function fetchMovies() {
@@ -131,14 +138,20 @@ export default function App() {
         <Box>
           {/* {isLoading ? <Loader /> : <MovieList movies={movies} />} */}
           {isLoading && <Loader />}
-          {!isLoading && !error && (<MovieList movies={movies} />)}
+          {!isLoading && !error && (<MovieList onSelectMovie={handleSelectMovie} movies={movies} />)}
           {error && <ErrorMessage message={error} />} 
         </Box>
         <Box>
-          <>
-            <WatchedSummary watched={watched} />
-            <WatchedMovieList watched={watched} />
-          </>
+          {
+            selectedId ? ( 
+              <MovieDetail onCloseMovie={handleCloseMovie} selectedId={selectedId} />
+            ) : (
+            <>
+              <WatchedSummary watched={watched} />
+              <WatchedMovieList watched={watched} />
+            </>
+            )
+          }
         </Box>
         
       </Main>  
@@ -251,20 +264,20 @@ function WatchedBox() {
 }
 */
 
-function MovieList({movies}) {
+function MovieList({movies, onSelectMovie}) {
 
   return (
-    <ul className="list">
+    <ul className="list list-movies">
       {movies?.map((movie) => (
-        <Movie movie={movie} key={movie.imdbID}/>
+        <Movie onSelectMovie={onSelectMovie} movie={movie} key={movie.imdbID}/>
       ))}
     </ul>
   );
 }
 
-function Movie({movie}) {
+function Movie({movie, onSelectMovie}) {
   return (
-    <li >
+    <li onClick={() => onSelectMovie(movie.imdbID)}>
       <img src={movie.Poster} alt={`${movie.Title} poster`} />
       <h3>{movie.Title}</h3>
       <div>
@@ -274,6 +287,17 @@ function Movie({movie}) {
         </p>
       </div>
     </li>
+  )
+}
+
+function MovieDetail({selectedId, onCloseMovie}) {
+  return (
+    <div className="details">
+      <button className="btn-back" onClick={onCloseMovie}>
+        &larr;
+      </button>
+      {selectedId}
+    </div>
   )
 }
 
