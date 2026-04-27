@@ -4,30 +4,33 @@ import { useEffect, useState } from "react";
 
 export default function App() {
   const [amount, setAmount] = useState(0);
-  const [from, setFrom] = useState("USD");
-  const [to, setTo] = useState("EUR");
-  const [result, setResult] = useState(0);
+  const [fromCur, setFromCur] = useState("USD");
+  const [toCur, setToCur] = useState("EUR");
+  const [result, setResult] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(function() {
     const controller = new AbortController();
 
     async function callApiConverter() {
       try {
-        const res = await fetch(`https://api.frankfurter.dev/v1/latest?amount=${amount}&from=${from}&to=${to}`,
+        setIsLoading(true);
+        const res = await fetch(`https://api.frankfurter.dev/v1/latest?amount=${amount}&from=${fromCur}&to=${toCur}`,
           {signal: controller.signal}
         );
         const data = await res.json();
         
-        console.log(data);
-
-        setResult(data.rates[to]);
+        setResult(data.rates[toCur]);
       } catch (err) {
         console.log(err);
+      } finally {
+        setIsLoading(false);
       }
     } 
 
-    if (amount === 0 || from === '' || to === '') {
-      return;
+    if (amount === 0 || fromCur === '' || toCur === '' || toCur === fromCur) {
+      
+      return setResult(amount);
     }
 
     callApiConverter();
@@ -35,24 +38,37 @@ export default function App() {
     return function () {
       controller.abort();
     };
-  }, [amount, from, to, setResult]);
+  }, [amount, fromCur, toCur]);
 
   return (
     <div>
-      <input type="text" value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
-      <select value={from} onChange={(e) => setFrom(e.target.value)}>
+      <input 
+        type="text" 
+        value={amount} 
+        onChange={(e) => setAmount(Number(e.target.value))} 
+        disabled={isLoading}
+      />
+      <select 
+        value={fromCur} 
+        onChange={(e) => setFromCur(e.target.value)}
+        disabled={isLoading}  
+      >
         <option value="USD">USD</option>
         <option value="EUR">EUR</option>
         <option value="CAD">CAD</option>
         <option value="INR">INR</option>
       </select>
-      <select value={to} onChange={(e) => setTo(e.target.value)}>
+      <select 
+        value={toCur} 
+        onChange={(e) => setToCur(e.target.value)}
+        disabled={isLoading}
+      >
         <option value="USD">USD</option>
         <option value="EUR">EUR</option>
         <option value="CAD">CAD</option>
         <option value="INR">INR</option>
       </select>
-      <p>{result}</p>
+      <p>{result} {toCur}</p>
     </div>
   );
 }
