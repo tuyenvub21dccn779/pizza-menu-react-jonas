@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 
-function useGeolocation(count) {
+function useGeolocation() {
   const [isLoading, setIsLoading] = useState(false);
   const [position, setPosition] = useState({});
   const [error, setError] = useState(null);
 
-  useEffect(function() {
+  function getPosition() {
+
     if (!navigator.geolocation)
       return setError("Your browser does not support geolocation");
 
@@ -23,43 +24,24 @@ function useGeolocation(count) {
         setIsLoading(false);
       }
     );
-  }, [count]);
+  }
 
-  return {position, isLoading, error};
+  return {position, isLoading, error, getPosition};
 }
 
 export default function App() {
   const [countClicks, setCountClicks] = useState(0);
 
-  const {position, isLoading, error} = useGeolocation(countClicks);
-  
-  const { lat, lng } = position;
+  const {position: { lat, lng }, isLoading, error, getPosition} = useGeolocation(countClicks);
 
-  // function getPosition() {
-  //   setCountClicks((count) => count + 1);
-
-  //   if (!navigator.geolocation)
-  //     return setError("Your browser does not support geolocation");
-
-  //   setIsLoading(true);
-  //   navigator.geolocation.getCurrentPosition(
-  //     (pos) => {
-  //       setPosition({
-  //         lat: pos.coords.latitude,
-  //         lng: pos.coords.longitude
-  //       });
-  //       setIsLoading(false);
-  //     },
-  //     (error) => {
-  //       setError(error.message);
-  //       setIsLoading(false);
-  //     }
-  //   );
-  // }
+  function handleClick() {
+    setCountClicks((count) => count + 1);
+    getPosition();
+  }
 
   return (
     <div>
-      <button onClick={() => setCountClicks((count) => count + 1)} disabled={isLoading}>
+      <button onClick={handleClick} disabled={isLoading}>
         Get my position
       </button>
 
