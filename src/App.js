@@ -34,7 +34,7 @@ function formatDay(dateStr) {
 
 class App extends React.Component {
   state = {
-    location: "lisbon", 
+    location: "", 
     isLoading: false, 
     displayLocation: "", 
     weather: {}
@@ -42,6 +42,9 @@ class App extends React.Component {
 
   // async fetchWeather() {
   fetchWeather = async () => {
+    if(this.state.location.length < 2) {
+      return this.setState({ weather: {} });
+    }
     try {
       this.setState({ isLoading: true });
 
@@ -73,6 +76,22 @@ class App extends React.Component {
 
   setLocation = (e) => this.setState({ location: e.target.value });
 
+  // useEffect []
+  componentDidMount() {
+    // this.fetchWeather();
+
+    this.setState({ location: localStorage.getItem("location") || ""})
+  }
+
+  // useEffect [location]
+  componentDidUpdate(prevProps, prevState) {
+    if(this.state.location !== prevState.location) {
+      this.fetchWeather();
+
+      localStorage.setItem('location', this.state.location);
+    }
+  }
+
   render() {
     return (
       <div className="app">
@@ -82,7 +101,6 @@ class App extends React.Component {
             onChangeLocation={this.setLocation}
           />
         </div>
-        <button onClick={this.fetchWeather}>Get weather</button>
         {this.state.isLoading && (
           <p className="loader">
             Loading...
@@ -116,6 +134,10 @@ class Input extends React.Component {
 }
 
 class Weather extends React.Component {
+  componentWillUnmount() {
+    console.log("Weather will unmount");
+  }
+
   render() {
     const {
       temperature_2m_max: max,
