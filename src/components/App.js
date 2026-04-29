@@ -61,12 +61,18 @@ function reducer(state, action) {
       };
     case "restart":
       return {
-        ...state,
-        status: "ready",
-        index: 0,
-        answer: null,
-        points: 0,
-      }
+        ...initialState,
+        questions: state.questions,
+        state: "ready",
+      };
+    // return {
+    //   ...state,
+    //   status: "ready",
+    //   index: 0,
+    //   answer: null,
+    //   points: 0,
+    //   highscore: 0,
+    // };
     default:
       throw new Error("Action unknown");
   }
