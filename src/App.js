@@ -28,6 +28,8 @@ const initialState = {
 const MINIMUM_BALANCE = 500;
 
 function reducer(state, action) {
+  if (!state.isActive && action.type !== 'openAccount') return state;
+
   switch (action.type) {
     case 'openAccount':
       return {
@@ -64,9 +66,9 @@ function reducer(state, action) {
         loan: 0,
       };
     case 'closeAccount':
-      if (state.loan === 0 && state.balance === 0)
-        return initialState;
-      return state;
+      if (state.loan > 0 || state.balance !== 0)
+        return state;
+      return initialState;
     default:
       throw Error("Action invalid");
   }
